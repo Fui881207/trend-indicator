@@ -196,12 +196,18 @@ st.info(f"**Data Source:** {source_label} | **Latest Weekly Bar:** {w.index[-1].
 if earnings_warning:
     st.warning(earnings_warning)
 
-c1, c2, c3, c4, c5 = st.columns(5)
+if score >= 2:
+    st.success(f"**Weekly Verdict:** {verdict} (Trend Score: {score:+d} / 5)")
+elif score <= -2:
+    st.error(f"**Weekly Verdict:** {verdict} (Trend Score: {score:+d} / 5)")
+else:
+    st.warning(f"**Weekly Verdict:** {verdict} (Trend Score: {score:+d} / 5)")
+
+c1, c2, c3, c4 = st.columns(4)
 c1.metric(f"{ticker} Close", f"${close_price:,.2f}")
 c2.metric("Trend Score", f"{score:+d} / 5")
-c3.metric("Weekly Verdict", verdict)
-c4.metric("Put Safety Strike", f"${put_strike:,.2f}", f"{put_margin:.2f}% OTM")
-c5.metric("Call Safety Strike", f"${call_strike:,.2f}", f"+{call_margin:.2f}% OTM")
+c3.metric("Put Safety Strike", f"${put_strike:,.2f}", f"{put_margin:.2f}% OTM")
+c4.metric("Call Safety Strike", f"${call_strike:,.2f}", f"+{call_margin:.2f}% OTM")
 
 iv_note = (
     f" | Live ATM Straddle Implied Move ({expiry_str}): **±{implied_move_pct:.2f}%**"
